@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""PVF Gate (Plausible · Verifiable · Falsifiable) & Conditional Cadence Non-Universality Module.
+"""Probable, Verifiable, Falsifiable (PVF) Gate & Conditional Cadence Non-Universality Module.
 
 Operationalizes:
   1. PVFStatement: strict <=512-char / <=512-UTF8-byte formal hypothesis card requiring:
@@ -73,7 +73,7 @@ def _check_clean_line(name: str, val: Any) -> str:
 
 @dataclass(frozen=True)
 class PVFStatement:
-    """Immutable, <=512-char / <=512-byte Plausible-Verifiable-Falsifiable statement."""
+    """Immutable, <=512-char / <=512-byte Probable, Verifiable, Falsifiable (PVF) statement."""
     statement_id: str
     claim: str            # P: non-trivial claim
     verify_spec: str      # V: human-readable CLASS_0 test description

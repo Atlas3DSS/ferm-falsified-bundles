@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Automated <1s literal-zero, NaN, -0.0, bool, NUL, and compiler-v3 boundary-seam suite.
 
-Replaces manual zero-canary checklists with deterministic CI regression guards covering
+Replaces manual literal-zero sentinel checklists with deterministic CI regression guards covering
 verified defects from the literal-zero (#1329), compiler-v2 (#1326 CRC-13..15), tail-reserve
 (#1322 PVF-PHILLIPS-1), and gate/cadence (#1320) audits.
 """

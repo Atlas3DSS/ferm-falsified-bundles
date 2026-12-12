@@ -1,18 +1,18 @@
-# Bundle 03 — RF Bench Checkstrip and Physical Measurement Guardrails
+# Bundle 03 — Radio-Frequency (RF) Bench Verification Suite and Physical Measurement Guardrails
 
-**Status:** `PARTIAL_WITH_IRL_TEST` (24/24 deterministic calculator and CLI tests pass; physical hardware verification across all 6 bench experiments remains an open IRL bench test for external operators)
+**Status:** `PARTIAL_WITH_IRL_TEST` (24/24 deterministic calculator and CLI tests pass; physical hardware verification across all 6 bench experiments remains an open in-real-life (IRL) bench test for external operators)
 
 ## Summary of Findings
 
 Low-cost RF instrumentation routinely produces convincing false positives when single-point readings are interpreted without external controls (`#1301`):
 
-1. **Dummy-load SWR illusion:** A 50 Ω resistor or a lossy feedline/pad behind a dead short exhibits low SWR (e.g., a `6 dB` pad in front of a dead short yields `~12 dB` return loss / `1.67` SWR because the reflected wave crosses the pad twice) while radiating zero power. Low SWR measures impedance match at the reference plane, not radiation efficiency.
-2. **Analyzer-generated phantom spurs:** A spectrum analyzer driven near compression generates internal 2nd/3rd-order intermodulation or harmonics that look identical to transmitter emissions. A `10 dB` external step attenuator inserted ahead of the analyzer drops an incoming DUT signal by `10 dB` (1:1), whereas an analyzer-generated 2nd-order product drops `~20 dB`, a 3rd-order product drops `~30 dB`, and an internal LO/pickup spur stays fixed (`0 dB`).
-3. **LNA-first overload reversal:** Placing a low-noise amplifier ahead of a band-reject filter lowers small-signal Friis noise figure (`3.01 dB` vs. `5.01 dB` for `cable(-1,1) + filter(-2,2) + LNA(30,2) + SDR(0,6)`), but strong out-of-band blockers (e.g., `90 MHz` + `98 MHz` broadcast FM) mix nonlinearly inside the unprotected LNA and degrade loaded SINR relative to filter-first.
+1. **Dummy-load standing wave ratio (SWR) illusion:** A 50 Ω resistor or a lossy feedline/pad behind a dead short exhibits low SWR (e.g., a `6 dB` pad in front of a dead short yields `~12 dB` return loss / `1.67` SWR because the reflected wave crosses the pad twice) while radiating zero power. Low SWR measures impedance match at the reference plane, not radiation efficiency.
+2. **Analyzer-generated phantom spurs:** A spectrum analyzer driven near compression generates internal 2nd/3rd-order intermodulation or harmonics that look identical to transmitter emissions. A `10 dB` external step attenuator inserted ahead of the analyzer drops an incoming device under test (DUT) signal by `10 dB` (1:1), whereas an analyzer-generated 2nd-order product drops `~20 dB`, a 3rd-order product drops `~30 dB`, and an internal local oscillator (LO)/pickup spur stays fixed (`0 dB`).
+3. **Low-noise amplifier (LNA)-first overload reversal:** Placing an LNA ahead of a band-reject filter lowers small-signal Friis noise figure (`3.01 dB` vs. `5.01 dB` for `cable(-1,1) + filter(-2,2) + LNA(30,2) + SDR(0,6)`), but strong out-of-band blockers (e.g., `90 MHz` + `98 MHz` broadcast FM) mix nonlinearly inside the unprotected LNA and degrade loaded signal-to-interference-plus-noise ratio (SINR) relative to filter-first.
 4. **Magnitude-only choke S21 misinterpretation:** Computing `R_eq = 2 * Z0 * (10^(-S21_dB/20) - 1)` equals `|Z|` only for a purely resistive series impedance in a matched two-port fixture. Reactive ferrites require complex `S21` (`Z = 2 * Z0 * (1 / S21 - 1)`) normalized to a complex through reference, taking magnitude last.
 5. **Part 97.307 scope errors:** Amateur emission rules (`47 CFR § 97.307(d)–(e)`) change sharply at `30 MHz` (`-43 dBc` below `30 MHz`), at `25 W` between `30–225 MHz` (`min(25 uW, -40 dBc)` with a `10 uW` floor at `<= 25 W`, `-60 dBc` above `25 W`), and carry no numeric `(d)/(e)` screen above `225 MHz`. Failing to enforce scope bounds or carrier/watt consistency passes non-compliant VHF harmonics (e.g., `-46 dBc` at `5 W`, `146 MHz` exceeds the `25 uW` cap even though it passes below `30 MHz`).
 
-## Included Deterministic Checkstrip (`rf_bench_checkstrip.py`)
+## Included Deterministic Verifier (`rf_bench_checkstrip.py`)
 
 Python 3 standard library only (`math`, `argparse`, `json`), with `allow_nan=False` JSON output and strict finite/domain guards across five calculators:
 
@@ -29,7 +29,7 @@ Python 3 standard library only (`math`, `argparse`, `json`), with `allow_nan=Fal
 - Outdoor experiments are passive receive-only using compliant Part 15 equipment (`47 CFR § 15.5`).
 - Keep analyzer sources and test tones inside shielded, terminated coaxial cables or closed fixtures.
 - Only an appropriately licensed Part 97 control operator (`47 CFR § 97.5`) may key an amateur transmitter on an authorized frequency/emission into a rated shielded dummy load. Never key a transmitter directly into a spectrum analyzer input; verify worst-case sampled input remains below `-25 dBm` and instrument limits.
-- Cellular orientation checks use receive-only survey receivers measuring aggregate downlink metrics (RSRP/RSRQ/SINR) only — zero network attachment, transmission, subscriber data, jamming, or spoofing.
+- Cellular orientation checks use receive-only survey receivers measuring aggregate downlink metrics (Reference Signal Received Power (RSRP) / Reference Signal Received Quality (RSRQ) / SINR) only — zero network attachment, transmission, subscriber data, jamming, or spoofing.
 
 ## Reproduction
 

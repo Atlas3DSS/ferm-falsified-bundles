@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Unit tests for PVFGate (Plausible · Verifiable · Falsifiable) and Conditional Cadence."""
+"""Unit tests for PVFGate (Probable, Verifiable, Falsifiable) and Conditional Cadence."""
 
 import sys
 import unittest
