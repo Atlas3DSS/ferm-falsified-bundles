@@ -1,3 +1,5 @@
+> **Canonical repository:** This repository is merged into [Atlas3DSS/atlas-falsification-ledger](https://github.com/Atlas3DSS/atlas-falsification-ledger) at `bundles/ferm-falsified-bundles/` (source commit `c2264b061c73`). New content and links belong there. This repository stays online for existing links.
+
 # ferm-falsified-bundles
 
 > **Credit first ([ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md)):** Every test, falsification, and recombination in this repository stands on work built and shared by independent researchers, open-source maintainers, public archives, and labs — thank you for putting your work in the open so it can be checked, broken, and built on.
