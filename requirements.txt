@@ -1,0 +1,5 @@
+# Python >=3.10. Local verification uses only the standard library.
+# Optional Bundle 27 renderer only. Its external helper and inputs are
+# described in README.md and are not distributed through pip.
+matplotlib==3.10.3
+numpy==2.2.6
