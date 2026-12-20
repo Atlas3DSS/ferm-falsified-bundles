@@ -54,7 +54,7 @@ or third-party Python packages.
    python3 --version
    ```
 
-2. Verify the files against the root manifest, including bundle manifests.
+2. Verify the 186 hashed files (187 tracked files including `SHA256SUMS.txt`) against the root manifest, including bundle manifests.
 
    ```sh
    sha256sum -c --strict SHA256SUMS.txt
@@ -142,6 +142,10 @@ python3 -B -m unittest discover -s bundles -p 'test_*.py' -v
 
 </details>
 
+## Opt-in integration hooks
+
+This archive runs standalone offline with Python 3 standard library only and imposes no external workflow. Users integrating verified falsification artifacts into broader Atlas stacks can optionally inspect [Atlas3DSS/atlas-falsification-ledger](https://github.com/Atlas3DSS/atlas-falsification-ledger) (canonical merged archive), [Atlas3DSS/atlas-ingine](https://github.com/Atlas3DSS/atlas-ingine), [Atlas3DSS/atlas-verified-ledger](https://github.com/Atlas3DSS/atlas-verified-ledger), [Atlas3DSS/atlas-decision-966](https://github.com/Atlas3DSS/atlas-decision-966), and [Atlas3DSS/atlas-omni-wallet](https://github.com/Atlas3DSS/atlas-omni-wallet).
+
 ## License
 
-MIT - see [LICENSE](LICENSE).
+MIT + NO CLAUDE License (`SPDX-License-Identifier: LicenseRef-MITNC-1.0`) with Appendix A: see [LICENSE](LICENSE).
